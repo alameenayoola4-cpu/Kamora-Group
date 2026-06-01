@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kamora Group - Luxury Experiences</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .smooth-scale {
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .smooth-scale {
+            transform: scale(1.05);
+        }
+        
+        @keyframes subtle-zoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        .animate-zoom {
+            animation: subtle-zoom 20s linear infinite alternate;
+        }
+
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-auto-rows: 250px;
+            grid-auto-flow: dense;
+            gap: 16px;
+        }
+        @media (min-width: 768px) {
+            .masonry-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .grid-span-2 { grid-column: span 2; }
+            .grid-row-2 { grid-row: span 2; }
+        }
+
+        /* Particle effect styles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(200, 169, 107, 0.3);
+            border-radius: 50%;
+            animation: float-up linear infinite;
+        }
+        @keyframes float-up {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(0); opacity: 0; }
+        }
+
+        /* Sticky header glass effect */
+        .header-scrolled {
+            background-color: rgba(0, 0, 0, 0.8) !important;
+            backdrop-filter: blur(24px) !important;
+            border-bottom: 1px solid rgba(200, 169, 107, 0.1);
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+        }
+    </style>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "background": "#121414",
+                "on-surface-variant": "#d0c5b5",
+                "surface-variant": "#333535",
+                "inverse-on-surface": "#2f3131",
+                "tertiary": "#cac7c7",
+                "surface": "#121414",
+                "tertiary-container": "#aeacac",
+                "on-error": "#690005",
+                "on-secondary-fixed": "#1c1b1b",
+                "inverse-surface": "#e2e2e2",
+                "surface-container-low": "#1a1c1c",
+                "outline": "#998f81",
+                "on-tertiary-fixed": "#1c1b1b",
+                "secondary-fixed": "#e5e2e1",
+                "tertiary-fixed": "#e5e2e1",
+                "primary-fixed": "#ffdea0",
+                "surface-container-high": "#282a2b",
+                "on-secondary-container": "#bab8b7",
+                "tertiary-fixed-dim": "#c8c6c5",
+                "surface-tint": "#e3c282",
+                "primary-fixed-dim": "#e3c282",
+                "error": "#ffb4ab",
+                "on-tertiary": "#313030",
+                "on-error-container": "#ffdad6",
+                "surface-container-lowest": "#0c0f0f",
+                "surface-bright": "#37393a",
+                "on-surface": "#e2e2e2",
+                "secondary": "#c9c6c5",
+                "on-primary": "#402d00",
+                "inverse-primary": "#735b25",
+                "surface-dim": "#121414",
+                "primary": "#e5c484",
+                "on-primary-container": "#533d09",
+                "secondary-fixed-dim": "#c9c6c5",
+                "primary-container": "#c8a96b",
+                "on-secondary": "#313030",
+                "outline-variant": "#4d463a",
+                "on-tertiary-fixed-variant": "#474746",
+                "error-container": "#93000a",
+                "on-primary-fixed": "#261a00",
+                "on-background": "#e2e2e2",
+                "on-secondary-fixed-variant": "#474646",
+                "on-tertiary-container": "#414040",
+                "secondary-container": "#4a4949",
+                "on-primary-fixed-variant": "#5a430f",
+                "surface-container-highest": "#333535",
+                "surface-container": "#1e2020",
+                "kamora-bg": "#0c0f0f"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "element-gap": "32px",
+                "section-gap": "120px",
+                "margin-desktop": "80px",
+                "gutter": "24px",
+                "margin-mobile": "24px"
+        },
+        "fontFamily": {
+                "headline-lg": [
+                        "Bodoni Moda"
+                ],
+                "body-lg": [
+                        "Hanken Grotesk"
+                ],
+                "headline-md": [
+                        "Bodoni Moda"
+                ],
+                "body-md": [
+                        "Hanken Grotesk"
+                ],
+                "headline-lg-mobile": [
+                        "Bodoni Moda"
+                ],
+                "display-lg": [
+                        "Bodoni Moda"
+                ],
+                "label-caps": [
+                        "Hanken Grotesk"
+                ]
+        },
+        "fontSize": {
+                "headline-lg": [
+                        "40px",
+                        {
+                                "lineHeight": "48px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "300"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "32px",
+                        {
+                                "lineHeight": "38px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-lg": [
+                        "64px",
+                        {
+                                "lineHeight": "72px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-caps": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.15em",
+                                "fontWeight": "600"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop py-8 transition-all duration-300" id="main-header">
+<a class="font-headline-md text-headline-md tracking-widest text-primary uppercase" href="#">KAMORA</a>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-label-caps text-label-caps text-on-surface hover:text-primary transition-colors duration-300" href="#experiences">Experiences</a>
+<a class="font-label-caps text-label-caps text-on-surface hover:text-primary transition-colors duration-300" href="#destinations">Destinations</a>
+<a class="font-label-caps text-label-caps text-on-surface hover:text-primary transition-colors duration-300" href="#fleet">Fleet</a>
+<a class="font-label-caps text-label-caps text-on-surface hover:text-primary transition-colors duration-300" href="#gallery">Lifestyle</a>
+<a class="font-label-caps text-label-caps text-primary border-b border-primary pb-1 hover:text-primary-container transition-all duration-500 scale-95" href="#contact">Concierge</a>
+</nav>
+<a class="hidden md:block bg-primary-container text-[#090909] font-label-caps text-label-caps px-6 py-3 rounded hover:brightness-110 transition-all" href="#contact">Contact</a>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</header>
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0 overflow-hidden">
+<img alt="Cinematic luxury lifestyle" class="w-full h-full object-cover animate-zoom" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwfGLj43aayWNAU6WwdE-I8H_5QMXkCccR4pzzv7LiAr492ng8BZj88pjRGJ9zLp6GVYsb2eLxUdHhIh272uEO9F2xg5u80n6QHx4MJeqYT2ZDY3bUX7isQnNqbaOBYmM-Dl71f0z_az7aaMpY1AxH-bQ5Hkm6GgLsZZDXwkd2HjCAV9CoR47CImi_jjwcrOfWf9LoLdWZB-BlylVWoJPkcWiAIr_yiBq4_GBgok2Bgca4edbPU2AMZynOOiDC2100X6SutpV94ewA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/50 to-surface-container-lowest/30"></div>
+<div class="absolute inset-0 bg-black/30"></div>
+</div>
+<div class="particles" id="particles-container"></div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto mt-20 fade-in-up">
+<h1 class="font-display-lg text-display-lg md:text-[80px] leading-tight text-white mb-6">Luxury Without Compromise</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto">Exclusive villas, premium travel experiences, luxury car rentals, and unforgettable destinations around the world.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<a class="bg-primary-container text-[#090909] font-label-caps text-label-caps px-8 py-4 rounded hover:brightness-110 transition-all text-center" href="#contact">Plan Your Experience</a>
+<a class="border border-primary-container text-primary-container bg-transparent font-label-caps text-label-caps px-8 py-4 rounded hover:bg-primary-container/10 transition-all text-center" href="#contact">Contact Concierge</a>
+</div>
+</div>
+<a class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 text-primary-container flex flex-col items-center gap-2 animate-bounce opacity-70 hover:opacity-100 transition-opacity" href="#about">
+<span class="font-label-caps text-[10px] tracking-[0.2em] uppercase">Scroll</span>
+<span class="material-symbols-outlined">expand_more</span>
+</a>
+</section>
+<!-- Trusted By Section -->
+<section class="py-12 px-margin-mobile md:px-margin-desktop border-b border-primary/10 bg-surface-container-lowest">
+<div class="max-w-6xl mx-auto flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-60 grayscale hover:grayscale-0 transition-all duration-700 fade-in-up">
+<div class="font-headline-md tracking-[0.3em] text-on-surface-variant text-xl uppercase">Aeris</div>
+<div class="font-headline-md tracking-[0.3em] text-on-surface-variant text-xl uppercase">Vita</div>
+<div class="font-headline-md tracking-[0.3em] text-on-surface-variant text-xl uppercase">Elite Jet</div>
+<div class="font-headline-md tracking-[0.3em] text-on-surface-variant text-xl uppercase">Marina</div>
+</div>
+</section>
+<!-- About Brand Story -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low" id="about">
+<div class="max-w-5xl mx-auto flex flex-col md:flex-row gap-16 items-center">
+<div class="w-full md:w-1/2 fade-in-up">
+<h2 class="font-display-lg text-display-lg text-white mb-6">The Kamora Standard</h2>
+<div class="w-16 h-[1px] bg-primary-container mb-8"></div>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6 leading-relaxed">
+    We exist at the intersection of absolute discretion and uncompromising luxury. Kamora Group was founded on a singular principle: true luxury is effortless.
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 leading-relaxed opacity-80">
+    Our global network of concierges, private aviators, and luxury estate managers work in perfect synchronicity to orchestrate experiences that transcend ordinary travel. For those who demand perfection, we deliver nothing less.
+</p>
+<a class="font-label-caps text-label-caps text-primary border-b border-primary pb-1 hover:text-primary-container transition-all inline-block" href="#contact">Discover Our Services</a>
+</div>
+<div class="w-full md:w-1/2 relative h-[500px] rounded overflow-hidden fade-in-up" style="transition-delay: 200ms;">
+<img alt="Luxury Concierge Service" class="w-full h-full object-cover smooth-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQm1aVvg1YGQ-uJDZTcoih4JRQql2yNl0ORsPqFq12vWN7iiecJHzeTCyHezmea78Z0b17rDukLlD07fqJbdnzukm2RxbxU71ekfkbHexT-FfaRjh-b_FAM-uWV6O0VYJQMuBl9WV0xb2KxsEHhzsYTHhY0Uqxi3E-Zf7wqfbogPleq-3zyFJ05lA6RI_RQjBHRDUQEU2JXD-uFNVxQVJ2clHLm2Bezm4kj8ESy1etm9S4ukfTxWvFEGOL2JO97BEf-5lerH0x8O9u"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-60"></div>
+</div>
+</div>
+</section>
+<!-- Credibility Stats Section -->
+<section class="py-16 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest border-y border-primary/10">
+<div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center fade-in-up">
+<div>
+<div class="font-display-lg text-display-lg text-primary mb-2">15+</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Luxury Destinations</div>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-primary mb-2">100+</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Exclusive Experiences</div>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-primary mb-2">500+</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Private Clients Served</div>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-primary mb-2">10+</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Countries</div>
+</div>
+</div>
+</section>
+<!-- Signature Experiences -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low" id="experiences">
+<div class="mb-16 text-center fade-in-up">
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Signature Experiences</h2>
+<div class="w-16 h-[1px] bg-primary-container mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="group relative h-[400px] md:h-[500px] overflow-hidden rounded fade-in-up cursor-pointer">
+<img alt="Luxury Villas" class="w-full h-full object-cover smooth-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQm1aVvg1YGQ-uJDZTcoih4JRQql2yNl0ORsPqFq12vWN7iiecJHzeTCyHezmea78Z0b17rDukLlD07fqJbdnzukm2RxbxU71ekfkbHexT-FfaRjh-b_FAM-uWV6O0VYJQMuBl9WV0xb2KxsEHhzsYTHhY0Uqxi3E-Zf7wqfbogPleq-3zyFJ05lA6RI_RQjBHRDUQEU2JXD-uFNVxQVJ2clHLm2Bezm4kj8ESy1etm9S4ukfTxWvFEGOL2JO97BEf-5lerH0x8O9u"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<h3 class="font-headline-md text-headline-md text-white mb-2">Luxury Villas</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Private escapes in the world's most desirable destinations</p>
+</div>
+</div>
+<div class="group relative h-[400px] md:h-[500px] overflow-hidden rounded fade-in-up cursor-pointer" style="transition-delay: 100ms;">
+<img alt="Luxury Travel" class="w-full h-full object-cover smooth-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyImEnziw-lQLJubNGxdbMRdTj6LT19n95BFe9RLLJ878V8r0-XUmIimvZhfpiMDWBNeby4TkRQ-Y1ar8dSIWj6-0TlramhPM8lu7-WXk_ER_mKYO5eYQSJCILNe-SKoPho5vzVagdefb0qtZHq4CUyTXnabrPJ4qL8LeTYxETQdgmXuy9rFH6r03uYWxdkUIY4alp5oEgiXtVnVDu_g99fGHRrYC0hLfEymgC4PIJ8YvuyW8lo81jUgIelkchNxUlhS2xyrKYb31H"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<h3 class="font-headline-md text-headline-md text-white mb-2">Luxury Travel</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Curated journeys designed around you</p>
+</div>
+</div>
+<div class="group relative h-[400px] md:h-[500px] overflow-hidden rounded fade-in-up cursor-pointer" style="transition-delay: 200ms;">
+<img alt="Jet Ski Adventures" class="w-full h-full object-cover smooth-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWSiS01OHSchqWBDAMb6WyN6lv6z5lFs9xjTyeieu8eiknaG8wYc0dnaqddQw-2i9L0ZFE0btLtkmbZcN1xJrbR7obMp-i4C3k3Dtw6ynLqmLmtGN0GE--NRl50PEeMWkxlIO1UbAbID-OdKwAT08-e9NCep9dmzkH5-4-pEK6PCLm5dIXvs8F_Xlm6PBtgvr5L6fXC0rTRjrSbVX96J16m9Jx0PAbvMVHsH4vci9_21vygaFtv681hHgE-comr_zGP0tv_odkLc72"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<h3 class="font-headline-md text-headline-md text-white mb-2">Jet Ski Adventures</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Experience the sea differently</p>
+</div>
+</div>
+<div class="group relative h-[400px] md:h-[500px] overflow-hidden rounded fade-in-up cursor-pointer" id="fleet" style="transition-delay: 300ms;">
+<img alt="Prestige Fleet" class="w-full h-full object-cover smooth-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR4qBis9f6xAqd2dtieqaHLucJORHeZEI9jVex3-oOZLWb0UT3wiRJdUFkn1ry5p4tBJbUoJAZIBIqhwJlBkYIme_YNd2V4WxxFMubHHjsfz9k7aUzOJ-h4MCQC8iUxBdklbY2byGUpc5XmDO3N7a-flNFjKEstDl8MMYgeFXlxE95jGnsTBfBtsKrAM6FNJPm0SHfbDJw4OdYHWBbG1U7nYLSWit4W6Z_Q_S3gCuYDnrS3uU7N18QvwRgmu5WC09l6HVzx7_JbV87"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<h3 class="font-headline-md text-headline-md text-white mb-2">Prestige Fleet</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Luxury vehicles for every occasion</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Destinations -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-lowest" id="destinations">
+<div class="mb-16 text-center fade-in-up">
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Featured Destinations</h2>
+<div class="w-16 h-[1px] bg-primary-container mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="group relative h-[450px] overflow-hidden rounded fade-in-up">
+<img alt="Ibiza" class="w-full h-full object-cover smooth-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWsPDjThH42RXw50yY8igt23o4qbEzdKuy8tWf7sbKh7CV_994FCmgKmYEb-HXHcQzNDbN1vdqMzD2Cn56YN9SFRNqcfpcWVKUhnZs4jtXiV-uranESkgc615WaT9ogVYVDCfpiSYy52BEZd-OOZv7MKbbRd0dES5n7a1lr5pmu-0i67mNrpQ6_rriM86cYL-gcFvv6JQTVXciePLB74JcPStPsaLxU7i-PsHLl1ELApLrmVi_r_sSU8WX6o-pbMdOJTdXJERZzDNM"/>
+<div class="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors duration-500"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<h3 class="font-headline-lg text-headline-lg text-white tracking-widest uppercase">Ibiza</h3>
+</div>
+</div>
+<div class="group relative h-[450px] overflow-hidden rounded fade-in-up" style="transition-delay: 100ms;">
+<img alt="Dubai" class="w-full h-full object-cover smooth-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASga0B_FB7aTj8YhXWnUTQi76nroGA-Pw6Jt6tldwC3HmMvBqvJY-7yolvugmxRyt78zzaIVK7q-_f8pBNTFSk3m7l1vELhHg86qr6muv5dd9APHPwrARrfAmR7U5-4tNjYU5NwPDIGe_ByuzRdHts_tWj9O9y9X9A4Wvh2KDB-Wgqnhxgy-3Yxr9vS_2KBzvqggVr6tCRsEvB2M-hqQIAsXT719UXy8ZONllo_rypZUoKf2bgCP20gEAdnvTk2GB6oxhQO8eu-d_4"/>
+<div class="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors duration-500"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<h3 class="font-headline-lg text-headline-lg text-white tracking-widest uppercase">Dubai</h3>
+</div>
+</div>
+<div class="group relative h-[450px] overflow-hidden rounded fade-in-up" style="transition-delay: 200ms;">
+<img alt="Mykonos" class="w-full h-full object-cover smooth-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLTTuu4tAVVeOJSAYjW8TQwOIOUD7oHTsE5OMfgfXDxxAVhhR7Ki3x_C0DP7565otPIjslX2VHc39HxAk7-WvsDXYL-DzKw7vOX_fyZ__TrBfhuxZzYHWRfY2ZF6Ze-RjRXoeZPJpHSuIXSVH2uwxfSM54xDrL9UgtGcPjWQy_eBlK8uqIFIGDFxLwAorZvrMjMP2Is-m0QZz-3gydDjpMAtCfZFPrB-NZvYAcbWAEjhmIQlou6tyordfZX4xV1j9OqqDyuDl1-mP4"/>
+<div class="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors duration-500"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<h3 class="font-headline-lg text-headline-lg text-white tracking-widest uppercase">Mykonos</h3>
+</div>
+</div>
+<div class="group relative h-[450px] overflow-hidden rounded fade-in-up" style="transition-delay: 300ms;">
+<img alt="Maldives" class="w-full h-full object-cover smooth-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9SRskrob2c23mjLAlrUbhp5XUfhOUy4TB45RnVFuV996XTTLGG8YrwcOPsQWOqQL7Vx5m8Vl8JkSEoGIsz5SFr3VDLNaYxWD7w4alGviDutEi_I1W3xEBRg3GN9UbrbB1OaGQqk296-2r-BS23YVMFB-wTEwNgecb27xURd3RVPfMxLhV_TJdgf-jZVppmzzptHDMuKJ94aUOT05pvA3yFHDq6nd0aOKDsDOTorsmCQAkvfU-bH1hU-vo1QhkPq-xA_fcJUBXbHLl"/>
+<div class="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors duration-500"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<h3 class="font-headline-lg text-headline-lg text-white tracking-widest uppercase">Maldives</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- The Kamora Journey -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low">
+<div class="mb-16 text-center fade-in-up">
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">The Kamora Journey</h2>
+<div class="w-16 h-[1px] bg-primary-container mx-auto"></div>
+</div>
+<div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+<!-- Line connecting steps (desktop) -->
+<div class="hidden md:block absolute top-8 left-[16%] right-[16%] h-[1px] bg-primary-container/30"></div>
+<div class="relative text-center fade-in-up">
+<div class="w-16 h-16 rounded-full bg-surface-container-low border border-primary-container text-primary-container flex items-center justify-center font-headline-md mx-auto mb-6 relative z-10 shadow-[0_0_15px_rgba(200,169,107,0.2)]">01</div>
+<h3 class="font-headline-md text-headline-md text-white mb-4">Tell Us Your Vision</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Share your desires, preferences, and requirements with our dedicated concierges.</p>
+</div>
+<div class="relative text-center fade-in-up" style="transition-delay: 100ms;">
+<div class="w-16 h-16 rounded-full bg-surface-container-low border border-primary-container text-primary-container flex items-center justify-center font-headline-md mx-auto mb-6 relative z-10 shadow-[0_0_15px_rgba(200,169,107,0.2)]">02</div>
+<h3 class="font-headline-md text-headline-md text-white mb-4">We Curate Your Experience</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Our team designs a bespoke itinerary, selecting the finest villas, vehicles, and activities.</p>
+</div>
+<div class="relative text-center fade-in-up" style="transition-delay: 200ms;">
+<div class="w-16 h-16 rounded-full bg-surface-container-low border border-primary-container text-primary-container flex items-center justify-center font-headline-md mx-auto mb-6 relative z-10 shadow-[0_0_15px_rgba(200,169,107,0.2)]">03</div>
+<h3 class="font-headline-md text-headline-md text-white mb-4">Arrive &amp; Enjoy</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Experience seamless luxury with 24/7 support throughout your entire journey.</p>
+</div>
+</div>
+</section>
+<!-- Social Proof (Testimonials) -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-lowest border-y border-primary/10 overflow-hidden relative">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+<div class="max-w-6xl mx-auto relative z-10">
+<div class="mb-16 text-center fade-in-up">
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Client Perspectives</h2>
+<div class="w-16 h-[1px] bg-primary-container mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-surface-container-low p-8 rounded border border-primary/10 fade-in-up relative">
+<span class="material-symbols-outlined absolute top-6 right-6 text-primary-container/20 text-5xl">format_quote</span>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-6 relative z-10">"Kamora delivered the most seamless villa experience we have ever had. The attention to detail was flawless from arrival to departure."</p>
+<div class="flex items-center gap-4">
+<div>
+<div class="font-headline-md text-base text-primary">Private Client</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase tracking-widest">Dubai, UAE</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded border border-primary/10 fade-in-up relative" style="transition-delay: 100ms;">
+<span class="material-symbols-outlined absolute top-6 right-6 text-primary-container/20 text-5xl">format_quote</span>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-6 relative z-10">"The level of discretion and efficiency provided by the Kamora concierge team is unmatched. They anticipated needs we didn't know we had."</p>
+<div class="flex items-center gap-4">
+<div>
+<div class="font-headline-md text-base text-primary">Executive Board Member</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase tracking-widest">London, UK</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded border border-primary/10 fade-in-up relative" style="transition-delay: 200ms;">
+<span class="material-symbols-outlined absolute top-6 right-6 text-primary-container/20 text-5xl">format_quote</span>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-6 relative z-10">"From the yacht charter in Ibiza to the last-minute dinner reservations in Monaco, every aspect of our European tour was orchestrated perfectly."</p>
+<div class="flex items-center gap-4">
+<div>
+<div class="font-headline-md text-base text-primary">Family Office</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase tracking-widest">New York, USA</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Luxury Gallery -->
+<section class="py-16 bg-surface-container-low w-full" id="gallery">
+<div class="px-margin-mobile md:px-margin-desktop mb-12 text-center fade-in-up">
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Luxury Gallery</h2>
+<div class="w-16 h-[1px] bg-primary-container mx-auto"></div>
+</div>
+<div class="masonry-grid px-4 md:px-8">
+<div class="group relative overflow-hidden rounded grid-span-2 grid-row-2 fade-in-up">
+<img alt="Luxury Pool" class="w-full h-full object-cover smooth-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9D6hdVZ0dhDhqjRTJqa-qeImk_-ToxcXBtYeP3ILLqeBPSGOQ5qa7zs0effHF14d2bzH3cfC3r_UIPC8bSoxpdSE3mKO6F8XpQy62UvpYh3jNOmTm7Ujjle7K4r-fFpq2WQPT29UHahuuj-P3S4hFf0GN5s31f9FbWHfUad6ywwfi1zZRHzFlwzocbVJf9gVisdr6he9du9AskvAq18UgRnkoJj2EyBvf6tdtOMYoColOlvWO4bTN-KQcrYLZitiOWdb0mDlAekTd"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500"></div>
+</div>
+<div class="group relative overflow-hidden rounded fade-in-up">
+<img alt="Private Jet" class="w-full h-full object-cover smooth-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcYKsKBzlXC9ZX2nzG0T_uCnoB0hBS1JjsElhrhi1ELQSyd30GDs4LR_RrxHbWK6X9OH49s8P9VTadl_FcrNc8V4ZPQZneAr-uejHDgmWK47R6dNfldc8ALejL21X73TNc-4d2R2DybmO4lUPgUXj1QuDGlMrqtWbQqtxYzV7YOukdXD3AqhyNCYqaGBWIsEL_EmgesmviedzPR8O2Hept2tz8tRXJhXAe6chypFwyrHZDV_YUheFwfhqDCKkRybw09OcmhcK23ksn"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500"></div>
+</div>
+<div class="group relative overflow-hidden rounded fade-in-up">
+<img alt="Yacht" class="w-full h-full object-cover smooth-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqDfOffm10oRr3eV8bPz6USLMgegbg9RirMrqFwwdOG2U1v9AZAz2KJb51UHNOYq9MtAV976EdBS5vF8QwFKfQDl7syNRtYQJC0w-uOZPKGgx19i1pKlZVLHyLst657H2-xWy2sxWYzclE00qKP9muJVxeOaUKYyyTnYc7AAL0A8jtk5vJIYHNUBo7FC0rzqTGTzoDvVDf-KBhahLbbOyTSMh8BSmL-il8gtoTLNMXjyd2tcCMXynILtIUH6FXBnwmzIuhKrseAz0g"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500"></div>
+</div>
+<div class="group relative overflow-hidden rounded fade-in-up">
+<img alt="Supercar" class="w-full h-full object-cover smooth-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClPEDzJ0LvTpPQ69jSlGkV0k3O4igYdKjpT1TMlB-UQVqKE0iM9ljggdoHpT0zvuXQWTrKlszslr9rc2vwySZG8I7FmmcdTNED3bt7VXBClypw4j0VIL5so3BtF0aF1NH6SX1qgp_CoeU3FZ5asgMiLLdSn_u7I-3TM5YMeALhi-O4rBAfJQOf26VsBsRPgmFdQEko6ABOAP5WgvQ-FdRRUEadDoVZpW7qJSY1ncc-K3tgSwmW74i1J07Dm3oLJlxWeI0obGsYUij7"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500"></div>
+</div>
+<div class="group relative overflow-hidden rounded fade-in-up">
+<img alt="Beach Club" class="w-full h-full object-cover smooth-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtGcyZ8NLDen2LPhRrZclfjAWnRVF7ZcegT1rFXFF34KdLP3xjTmL4Dm-HmiaZlBa5f6JVgfNwBQQELST2XUWMgLfja0KnBdeWpV5jIyduO8eOSyCU_-WhtZ5HBHPgfkvTt32zcGoq5bQXFboSZMicozs-2mVMtmQWq--p1r2p2LQwZ_2VODH6FQ4ksynxmMExfADShGqf8sivAsUQQBi97fEpGmarXns-lvel6nKVtkSJNUng1v_3dgiO8KZ-ry7kZD-b4697Xwb1"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500"></div>
+</div>
+</div>
+</section>
+<!-- Inquiry Form Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-lowest" id="contact">
+<div class="max-w-4xl mx-auto">
+<div class="mb-12 text-center fade-in-up">
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Plan Your Experience</h2>
+<div class="w-16 h-[1px] bg-primary-container mx-auto mb-6"></div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Submit your requirements and a dedicated Kamora concierge will contact you within 2 hours to begin orchestrating your journey.</p>
+</div>
+<form class="space-y-6 fade-in-up" style="transition-delay: 100ms;">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase tracking-widest" for="name">Full Name</label>
+<input class="w-full bg-surface border-b border-primary/30 text-white focus:border-primary-container focus:ring-0 px-0 py-3 transition-colors rounded-none placeholder:text-on-surface-variant/30 font-body-md" id="name" placeholder="John Doe" type="text"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase tracking-widest" for="email">Email Address</label>
+<input class="w-full bg-surface border-b border-primary/30 text-white focus:border-primary-container focus:ring-0 px-0 py-3 transition-colors rounded-none placeholder:text-on-surface-variant/30 font-body-md" id="email" placeholder="john@example.com" type="email"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase tracking-widest" for="phone">WhatsApp / Phone</label>
+<input class="w-full bg-surface border-b border-primary/30 text-white focus:border-primary-container focus:ring-0 px-0 py-3 transition-colors rounded-none placeholder:text-on-surface-variant/30 font-body-md" id="phone" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase tracking-widest" for="destination">Destination</label>
+<input class="w-full bg-surface border-b border-primary/30 text-white focus:border-primary-container focus:ring-0 px-0 py-3 transition-colors rounded-none placeholder:text-on-surface-variant/30 font-body-md" id="destination" placeholder="e.g. Monaco, Maldives" type="text"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase tracking-widest" for="dates">Travel Dates</label>
+<input class="w-full bg-surface border-b border-primary/30 text-white focus:border-primary-container focus:ring-0 px-0 py-3 transition-colors rounded-none placeholder:text-on-surface-variant/30 font-body-md" id="dates" placeholder="MM/YY - MM/YY" type="text"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase tracking-widest" for="guests">Number of Guests</label>
+<select class="w-full bg-surface border-b border-primary/30 text-white focus:border-primary-container focus:ring-0 px-0 py-3 transition-colors rounded-none font-body-md" id="guests">
+<option value="1-2">1-2 Guests</option>
+<option value="3-5">3-5 Guests</option>
+<option value="6-10">6-10 Guests</option>
+<option value="10+">10+ Guests</option>
+</select>
+</div>
+</div>
+<div class="pt-4">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase tracking-widest" for="requests">Special Requests</label>
+<textarea class="w-full bg-surface border-b border-primary/30 text-white focus:border-primary-container focus:ring-0 px-0 py-3 transition-colors rounded-none placeholder:text-on-surface-variant/30 font-body-md resize-none h-24" id="requests" placeholder="Specific requirements for villas, yachts, aviation, or dietary needs..."></textarea>
+</div>
+<div class="pt-8 text-center">
+<button class="bg-primary-container text-[#090909] font-label-caps text-label-caps px-12 py-5 rounded hover:brightness-110 transition-all text-lg tracking-widest uppercase w-full md:w-auto" type="button">Request Proposal</button>
+</div>
+</form>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full px-margin-desktop py-16 flex flex-col items-center gap-element-gap bg-surface-container-lowest border-t border-primary/10">
+<div class="font-headline-lg text-headline-lg text-primary uppercase mb-4 tracking-widest">KAMORA</div>
+<nav class="flex flex-wrap justify-center gap-8 mb-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Privacy Policy</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Terms of Service</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Sustainability</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Press</a>
+</nav>
+<div class="font-body-md text-[12px] text-on-surface-variant opacity-40 uppercase tracking-widest">© 2026 KAMORA GROUP. ALL RIGHTS RESERVED.</div>
+</footer>
+<script>
+        // Smooth scroll reveals
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Optional: stop observing once visible
+                    // observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Initial check for elements already in view on load
+        setTimeout(() => {
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    el.classList.add('visible');
+                }
+            });
+        }, 100);
+
+        // Sticky Header effect
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        // Particle effect generation
+        const particlesContainer = document.getElementById('particles-container');
+        const createParticle = () => {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Random properties
+            const size = Math.random() * 4 + 1; // 1px to 5px
+            const posX = Math.random() * 100; // 0% to 100%
+            const duration = Math.random() * 10 + 10; // 10s to 20s
+            const delay = Math.random() * 10;
+            
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${posX}%`;
+            particle.style.bottom = '-10px';
+            particle.style.animationDuration = `${duration}s`;
+            particle.style.animationDelay = `${delay}s`;
+            
+            particlesContainer.appendChild(particle);
+            
+            // Remove after animation completes
+            setTimeout(() => {
+                particle.remove();
+            }, (duration + delay) * 1000);
+        };
+
+        // Create initial batch of particles
+        for (let i = 0; i < 20; i++) {
+            createParticle();
+        }
+
+        // Continuously create particles
+        setInterval(createParticle, 2000);
+    </script>
+</body></html>
